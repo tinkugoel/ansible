@@ -1,0 +1,8 @@
+---
+- name: Check ping on hosts
+  hosts: all
+  become: true
+  tasks:
+    - name: ping hosts
+      ansible.builtin.ping:
+        

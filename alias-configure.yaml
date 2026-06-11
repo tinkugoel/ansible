@@ -1,0 +1,14 @@
+---
+- name: Configure ll alias in all containers
+  hosts: all
+  become: true
+  tasks:
+    - name: set alias for ll  
+      ansible.builtin.shell: echo "alias ll='ls -lrth'" > ~/.bashrc
+
+    - name: set alias for ll using lineinfile
+      ansible.builtin.lineinfile:
+        path: ~/.bashrc
+        line: "alias ll='ls -lrth'"
+        create: true
+        state: present
